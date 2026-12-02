@@ -469,6 +469,12 @@
               <option value="4759-8/01">4759-8/01 — Loja de Tapetes, Cortinas e Persianas</option>
             </optgroup>
 
+            <optgroup label="🧱 Construção, Ferragens e Elétrica">
+              <option value="4744-0/05">4744-0/05 — Depósito de Materiais de Construção</option>
+              <option value="4744-0/01">4744-0/01 — Loja de Ferragens e Ferramentas</option>
+              <option value="4742-3/00">4742-3/00 — Material Elétrico e Hidráulico</option>
+            </optgroup>
+
             <optgroup label="🔑 Serviços Rápidos, Depósitos e Utilidades">
               <option value="9529-1/02">9529-1/02 — Chaveiro e Fechaduras</option>
               <option value="4723-7/00">4723-7/00 — Depósito de Bebidas e Adega</option>
@@ -667,7 +673,7 @@
     async function puxarNovasEmpresas() {
       const tbody = document.getElementById("table-body");
       const qtd = parseInt(document.getElementById("filter-quantidade").value, 10) || 100;
-      tbody.innerHTML = `<tr><td colspan="6" class="status-msg">A puxar e reservar até ${qtd} empresas livres...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" class="status-msg">A puxar e reservar até ${qtd} empresas livres...</td></tr>`;
 
       const cnaeSelecionado = document.getElementById("filter-cnae").value || null;
       const termoDigitado = document.getElementById("filter-termo").value.trim() || null;
@@ -687,7 +693,7 @@
         renderizarTabela(dadosExibidos);
       } catch (err) {
         console.error("Erro ao puxar:", err);
-        tbody.innerHTML = `<tr><td colspan="6" class="status-msg" style="color: #ef4444;">Erro ao consultar: ${err.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="status-msg" style="color: #ef4444;">Erro ao consultar: ${err.message}</td></tr>`;
       }
     }
 
