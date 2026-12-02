@@ -470,57 +470,11 @@
             </optgroup>
 
             <optgroup label="🔑 Serviços Rápidos, Depósitos e Utilidades">
-              <option value="Chaveiro">9529-1/02 — Chaveiro e Fechaduras</option>
-              <option value="Depósito">4723-7/00 — Depósito de Bebidas e Adega</option>
+              <option value="9529-1/02">9529-1/02 — Chaveiro e Fechaduras</option>
+              <option value="4723-7/00">4723-7/00 — Depósito de Bebidas e Adega</option>
               <option value="4784-9/00">4784-9/00 — Depósito e Comércio de Gás (GLP)</option>
-              <option value="Utilidades">4755-5/02 — Loja de Utilidades Domésticas</option>
+              <option value="4755-5/02">4755-5/02 — Loja de Utilidades Domésticas</option>
               <option value="4755-5/01">4755-5/01 — Armarinho e Aviamentos</option>
-            </optgroup>
-
-            <optgroup label="📚 Papelaria, Floriculturas e Distribuidoras">
-              <option value="4789-0/02">4789-0/02 — Comércio Varejista de Plantas e Flores Naturais</option>
-              <option value="Papelaria">4761-0/03 — Comércio Varejista de Papelaria</option>
-              <option value="4647-8/01">4647-8/01 — Distribuidora / Atacado de Papelaria</option>
-              <option value="4761-0/01">4761-0/01 — Livraria</option>
-            </optgroup>
-
-            <optgroup label="🐾 Pet Shop e Veterinária">
-              <option value="9609-2/08">9609-2/08 — Banho e Tosa / Higiene de Animais</option>
-              <option value="7500-1/00">7500-1/00 — Clínica e Consultório Veterinário</option>
-            </optgroup>
-
-            <optgroup label="🔧 Automotivo, Motos e Oficinas">
-              <option value="Autopeças">4530-7/03 — Loja de Autopeças e Acessórios</option>
-              <option value="4520-0/01">4520-0/01 — Oficina Mecânica Automotiva</option>
-              <option value="4520-0/06">4520-0/06 — Borracharia e Comércio de Pneus</option>
-              <option value="4541-2/06">4541-2/06 — Peças e Oficina de Motos</option>
-            </optgroup>
-
-            <optgroup label="🛒 Mercados, Padarias e Alimentação">
-              <option value="Mercado">4712-1/00 — Minimercado, Mercearia e Empório</option>
-              <option value="4711-3/02">4711-3/02 — Supermercado</option>
-              <option value="4722-9/01">4722-9/01 — Açougue e Casa de Carnes</option>
-              <option value="4724-5/00">4724-5/00 — Hortifruti e Sacolão</option>
-              <option value="Padaria">4721-1/02 — Padaria e Confeitaria</option>
-              <option value="Restaurante">5611-2/01 — Restaurante e Pizzaria</option>
-              <option value="5611-2/03">5611-2/03 — Lanchonete, Hamburgueria e Açaí</option>
-            </optgroup>
-
-            <optgroup label="🧱 Construção, Ferragens e Elétrica">
-              <option value="Construção">4744-0/05 — Depósito de Materiais de Construção</option>
-              <option value="4744-0/01">4744-0/01 — Loja de Ferragens e Ferramentas</option>
-              <option value="4742-3/00">4742-3/00 — Material Elétrico e Hidráulico</option>
-            </optgroup>
-
-            <optgroup label="💇 Beleza, Saúde e Moda">
-              <option value="Barbearia">9602-5/01 — Barbearia e Salão de Cabeleireiro</option>
-              <option value="9602-5/02">9602-5/02 — Estética, Manicure e Depilação</option>
-              <option value="Farmácia">4771-7/01 — Farmácia e Drogaria</option>
-              <option value="4782-2/01">4782-2/01 — Loja de Calçados</option>
-              <option value="4774-1/00">4774-1/00 — Ótica e Relojoaria</option>
-              <option value="4751-2/01">4751-2/01 — Informática e Loja de Celulares</option>
-              <option value="9313-1/00">9313-1/00 — Academia e Crossfit</option>
-              <option value="8630-5/04">8630-5/04 — Clínica Odontológica (Dentista)</option>
             </optgroup>
           </select>
         </div>
@@ -597,11 +551,12 @@
             <th>Cidade</th>
             <th>UF</th>
             <th>CNAE / Ramo de Atividade</th>
+            <th id="th-data" style="display: none;">Data/Hora Reserva</th>
           </tr>
         </thead>
         <tbody id="table-body">
           <tr>
-            <td colspan="6" class="status-msg">Faça login para puxar empresas livres.</td>
+            <td colspan="7" class="status-msg">Faça login para puxar empresas livres.</td>
           </tr>
         </tbody>
       </table>
@@ -683,6 +638,7 @@
       const headerTitulo = document.getElementById("header-titulo");
       const headerSubtitulo = document.getElementById("header-subtitulo");
       const tableTitulo = document.getElementById("table-titulo");
+      const thData = document.getElementById("th-data");
 
       if (aba === "puxar") {
         tabPuxar.classList.add("active");
@@ -692,6 +648,7 @@
         headerTitulo.textContent = "Extrator por CNAE e Pesquisa Livre";
         headerSubtitulo.textContent = "Escolha um CNAE na lista explicativa ou pesquise qualquer palavra diretamente na Receita.";
         tableTitulo.textContent = "Empresas Reservadas no Lote Atual";
+        thData.style.display = "none";
         dadosExibidos = [];
         renderizarTabela([]);
       } else {
@@ -702,6 +659,7 @@
         headerTitulo.textContent = "Meu Histórico de Empresas";
         headerSubtitulo.textContent = "Todas as empresas já extraídas e vinculadas exclusivamente à sua conta.";
         tableTitulo.textContent = "Seu Acervo de Empresas";
+        thData.style.display = "table-cell";
         carregarHistoricoDoUsuario();
       }
     }
@@ -737,12 +695,12 @@
       if (!usuarioAtualId) return;
 
       const tbody = document.getElementById("table-body");
-      tbody.innerHTML = `<tr><td colspan="6" class="status-msg">A carregar seu histórico de empresas...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" class="status-msg">A carregar seu histórico de empresas...</td></tr>`;
 
       try {
         const { data, error } = await dbClient
           .from("empresas")
-          .select("cnpj, nome, telefone, cidade, uf, categoria")
+          .select("cnpj, nome, telefone, cidade, uf, categoria, reservado_em")
           .eq("usuario_id", usuarioAtualId)
           .order("id", { ascending: false });
 
@@ -753,7 +711,7 @@
         renderizarTabela(dadosExibidos);
       } catch (err) {
         console.error("Erro no histórico:", err);
-        tbody.innerHTML = `<tr><td colspan="6" class="status-msg" style="color: #ef4444;">Erro ao carregar histórico: ${err.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="status-msg" style="color: #ef4444;">Erro ao carregar histórico: ${err.message}</td></tr>`;
       }
     }
 
@@ -764,7 +722,7 @@
       try {
         const { error } = await dbClient
           .from("empresas")
-          .update({ usuario_id: null })
+          .update({ usuario_id: null, reservado_em: null })
           .eq("usuario_id", usuarioAtualId);
 
         if (error) throw error;
@@ -795,6 +753,7 @@
     function renderizarTabela(lista) {
       const tbody = document.getElementById("table-body");
       const totalEl = document.getElementById("metric-total");
+      const colSpanNum = abaAtual === "historico" ? 7 : 6;
 
       totalEl.textContent = lista.length;
 
@@ -802,20 +761,29 @@
         const msgVazia = abaAtual === "historico" 
           ? "Não possui nenhuma empresa reservada no momento."
           : "Nenhuma empresa livre encontrada para os filtros selecionados.";
-        tbody.innerHTML = `<tr><td colspan="6" class="status-msg">${msgVazia}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${colSpanNum}" class="status-msg">${msgVazia}</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = lista.map(emp => `
-        <tr>
-          <td><strong>${emp.nome || "-"}</strong></td>
-          <td>${emp.cnpj || "-"}</td>
-          <td>${emp.telefone || "-"}</td>
-          <td>${emp.cidade || "-"}</td>
-          <td>${emp.uf || "-"}</td>
-          <td><span class="badge">${emp.categoria || "Geral"}</span></td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = lista.map(emp => {
+        let dataFormatada = "-";
+        if (emp.reservado_em) {
+          const d = new Date(emp.reservado_em);
+          dataFormatada = d.toLocaleString("pt-BR");
+        }
+
+        return `
+          <tr>
+            <td><strong>${emp.nome || "-"}</strong></td>
+            <td>${emp.cnpj || "-"}</td>
+            <td>${emp.telefone || "-"}</td>
+            <td>${emp.cidade || "-"}</td>
+            <td>${emp.uf || "-"}</td>
+            <td><span class="badge">${emp.categoria || "Geral"}</span></td>
+            ${abaAtual === "historico" ? `<td style="font-size: 0.82rem; color: #64748b;">${dataFormatada}</td>` : ""}
+          </tr>
+        `;
+      }).join("");
     }
 
     function copiarApenasNumeros() {
@@ -847,15 +815,24 @@
         return;
       }
 
-      const cabecalho = ["Nome", "CNPJ", "Telefone", "Cidade", "UF", "CNAE_Categoria"];
-      const linhas = dadosExibidos.map(emp => [
-        `"${emp.nome || ""}"`,
-        `"${emp.cnpj || ""}"`,
-        `"${emp.telefone || ""}"`,
-        `"${emp.cidade || ""}"`,
-        `"${emp.uf || ""}"`,
-        `"${emp.categoria || ""}"`
-      ]);
+      const cabecalho = abaAtual === "historico" 
+        ? ["Nome", "CNPJ", "Telefone", "Cidade", "UF", "CNAE_Categoria", "Reservado_Em"]
+        : ["Nome", "CNPJ", "Telefone", "Cidade", "UF", "CNAE_Categoria"];
+
+      const linhas = dadosExibidos.map(emp => {
+        const base = [
+          `"${emp.nome || ""}"`,
+          `"${emp.cnpj || ""}"`,
+          `"${emp.telefone || ""}"`,
+          `"${emp.cidade || ""}"`,
+          `"${emp.uf || ""}"`,
+          `"${emp.categoria || ""}"`
+        ];
+        if (abaAtual === "historico") {
+          base.push(`"${emp.reservado_em || ""}"`);
+        }
+        return base;
+      });
 
       const conteudo = [cabecalho.join(";"), ...linhas.map(l => l.join(";"))].join("\n");
       const blob = new Blob(["\uFEFF" + conteudo], { type: "text/csv;charset=utf-8;" });
